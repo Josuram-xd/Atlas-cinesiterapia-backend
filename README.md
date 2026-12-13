@@ -160,7 +160,7 @@ curl https://<servicio>.onrender.com/actuator/health/liveness
 
 ### 4. Evitar la suspension del plan free
 
-Render suspende los servicios gratuitos tras unos 15 minutos sin trafico, y Neon suspende la base por inactividad. Crea en UptimeRobot un monitor HTTP(s) sobre `https://<servicio>.onrender.com/actuator/health/liveness` con intervalo de 5 minutos (paso manual, pendiente). Mantiene despierto Render sin tocar la BD, asi Neon puede suspenderse y no gasta horas de computo; la primera consulta tras la pausa de Neon tarda algo mas.
+Render suspende los servicios gratuitos tras unos 15 minutos sin trafico, y Neon suspende la base por inactividad. Crea en UptimeRobot un monitor HTTP(s) sobre `https://<servicio>.onrender.com/actuator/health/liveness` con intervalo de 5 a 10 minutos (siempre por debajo de 15; ya configurado en produccion). Mantiene despierto Render sin tocar la BD, asi Neon puede suspenderse y no gasta horas de computo; la primera consulta tras la pausa de Neon tarda algo mas.
 
 ### Limitaciones actuales
 
